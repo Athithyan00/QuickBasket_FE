@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import "./styles/Login.css";
 import axios from "axios";
 
 function Login({ setCart }) {
@@ -18,11 +19,8 @@ function Login({ setCart }) {
 
         // Load saved cart from localStorage
         const savedCart = JSON.parse(localStorage.getItem(`cart_${userId}`)) || [];
-
-        // ✅ Update cart in App.js
         setCart(savedCart);
 
-        // Save token or user data if needed
         localStorage.setItem("token", res.data.token);
         localStorage.setItem("userId", userId);
 
@@ -36,12 +34,30 @@ function Login({ setCart }) {
   };
 
   return (
-    <div>
-      <form onSubmit={handleLogin}>
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
-        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
-        <button type="submit">Login</button>
-      </form>
+    <div className="login-wrapper">
+      <div className="login-box">
+        <h2>Login</h2>
+        <form onSubmit={handleLogin}>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
+            required
+          />
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter your password"
+            required
+          />
+          <button type="submit">Login</button>
+        </form>
+        <p className="register-link">
+          New user? <Link to="/register">Register here</Link>
+        </p>
+      </div>
     </div>
   );
 }
